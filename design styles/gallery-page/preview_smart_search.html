@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Concept 3: Smart Search | AL SAMA</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #f4f4f4;
+            color: #111;
+        }
+        .search-hero {
+            background: #fff;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .search-wrapper {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .search-input {
+            width: 100%;
+            padding: 1.5rem 2rem;
+            font-size: 1.2rem;
+            border: 2px solid #eee;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s;
+            font-family: 'Lato', sans-serif;
+            background: #fafafa;
+        }
+        .search-input:focus {
+            border-color: var(--brand-gold, #d4af37);
+            box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.1);
+            background: #fff;
+        }
+        .search-icon {
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.5;
+        }
+        .tags-container {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            padding: 8px 16px;
+            background: #eee;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tag:hover, .tag.active {
+            background: #111;
+            color: #fff;
+        }
+        .results-info {
+            max-width: 1200px;
+            margin: 2rem auto 1rem;
+            padding: 0 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        /* Grid Override */
+        .gallery-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .gallery-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .gallery-card img, .gallery-card video {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+        .card-meta {
+            padding: 1rem;
+        }
+        .card-meta h3 {
+            margin: 0 0 5px 0;
+            font-family: 'Bodoni Moda';
+            font-size: 1.2rem;
+        }
+        .card-meta span {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="search-hero">
+    <div class="search-wrapper">
+        <input type="text" class="search-input" placeholder="Search projects, clients, or locations..." id="searchInput">
+        <span class="search-icon">🔍</span>
+    </div>
+    <div class="tags-container">
+        <span class="tag" onclick="setSearch('Indoor')">Indoor</span>
+        <span class="tag" onclick="setSearch('Outdoor')">Outdoor</span>
+        <span class="tag" onclick="setSearch('Hotel')">Hotel</span>
+        <span class="tag" onclick="setSearch('Corporate')">Corporate</span>
+        <span class="tag" onclick="setSearch('Gold')">Gold</span>
+    </div>
+</div>
+
+<div class="results-info" id="resultsCount">Showing all projects</div>
+
+<div class="gallery-grid" id="grid">
+    <!-- REUSING CARDS with added text content for search -->
+    <div class="gallery-card" data-search="dp world indoor corporate">
+        <video src="assetts/hero-video/hero1.mp4" loop muted playsinline poster="assetts/companies/dpworld/dp1.jpeg"></video>
+        <div class="card-meta"><span>Indoor</span><h3>DP World</h3></div>
+    </div>
+    <div class="gallery-card" data-search="dp world outdoor corporate">
+        <img src="assetts/companies/dpworld/dp2.jpeg">
+        <div class="card-meta"><span>Outdoor</span><h3>DP World</h3></div>
+    </div>
+    <div class="gallery-card" data-search="kolkata knight riders kkr indoor sports">
+        <video src="assetts/hero-video/hero2.mp4" loop muted playsinline poster="assetts/companies/kkr/kkr1.jpeg"></video>
+        <div class="card-meta"><span>Indoor</span><h3>Kolkata Knight Riders</h3></div>
+    </div>
+    <div class="gallery-card" data-search="kolkata knight riders kkr outdoor sports">
+        <img src="assetts/companies/kkr/kkr2.jpeg">
+        <div class="card-meta"><span>Outdoor</span><h3>Kolkata Knight Riders</h3></div>
+    </div>
+    <div class="gallery-card" data-search="gauri khan designs gkd outdoor luxury">
+        <img src="assetts/companies/gkd/gkd2.jpeg">
+        <div class="card-meta"><span>Outdoor</span><h3>Gauri Khan Designs</h3></div>
+    </div>
+    <div class="gallery-card" data-search="hiranandani indoor real estate">
+        <img src="assetts/companies/hiranandani/hiranandani1.jpeg">
+        <div class="card-meta"><span>Indoor</span><h3>Hiranandani</h3></div>
+    </div>
+    <div class="gallery-card" data-search="kalpatru outdoor real estate">
+        <img src="assetts/companies/kalpatru/kalpatru1.jpeg">
+        <div class="card-meta"><span>Outdoor</span><h3>Kalpatru</h3></div>
+    </div>
+    <div class="gallery-card" data-search="lodha outdoor real estate luxury">
+        <img src="assetts/companies/lodha/lodha1.jpeg">
+        <div class="card-meta"><span>Outdoor</span><h3>Lodha</h3></div>
+    </div>
+    <div class="gallery-card" data-search="ambassador hotel scotland indoor hospitality">
+        <img src="assetts/companies/theambassadorhotelscotland/theambassadorhotelscotland1.jpeg">
+        <div class="card-meta"><span>Indoor</span><h3>Ambassador Hotel</h3></div>
+    </div>
+</div>
+
+<script>
+    const input = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('.gallery-card');
+    const countLabel = document.getElementById('resultsCount');
+
+    input.addEventListener('keyup', (e) => {
+        filter(e.target.value.toLowerCase());
+    });
+
+    function setSearch(term) {
+        input.value = term;
+        filter(term.toLowerCase());
+    }
+
+    function filter(term) {
+        let visible = 0;
+        cards.forEach(card => {
+            const data = card.getAttribute('data-search');
+            if (data.includes(term)) {
+                card.style.display = 'block';
+                visible++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+        countLabel.textContent = `Found ${visible} projects matching "${term}"`;
+    }
+</script>
+</body>
+</html>

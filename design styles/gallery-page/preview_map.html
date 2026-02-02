@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Concept 2: Global Explorer (Map) | AL SAMA</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0;
+            background: #050505;
+            overflow: hidden;
+            font-family: 'Lato', sans-serif;
+        }
+        .map-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #000 100%);
+            /* Abstract Map Lines */
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        .ui-overlay {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            pointer-events: none;
+        }
+        h1 {
+            color: #fff;
+            font-family: 'Bodoni Moda', serif;
+            margin: 0;
+            font-size: 3rem;
+        }
+        .pin {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: var(--brand-gold, #d4af37);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--brand-gold, #d4af37);
+            transition: transform 0.3s;
+            z-index: 10;
+        }
+        .pin::after {
+            content: '';
+            position: absolute;
+            top: -10px; left: -10px;
+            width: 34px; height: 34px;
+            border: 1px solid var(--brand-gold, #d4af37);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.5); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+        .pin:hover {
+            transform: scale(1.5);
+            background: #fff;
+        }
+        .pin-label {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0.7;
+        }
+        /* Card Preview Modal */
+        .preview-modal {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            width: 350px;
+            background: rgba(20,20,20,0.95);
+            border: 1px solid #333;
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            border-radius: 8px;
+            display: none;
+            z-index: 100;
+            color: #fff;
+        }
+        .preview-modal.active {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .preview-modal img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="map-container">
+    <div class="ui-overlay">
+        <h1>Global Presence</h1>
+        <p style="color: #888;">Select a region to explore projects.</p>
+    </div>
+
+    <!-- PINS (Roughly positioned for concept) -->
+    
+    <!-- Mumbai/India -->
+    <div class="pin" style="top: 55%; left: 68%;" onclick="showProject('india')">
+        <span class="pin-label">India (12)</span>
+    </div>
+
+    <!-- Dubai -->
+    <div class="pin" style="top: 52%; left: 62%;" onclick="showProject('dubai')">
+        <span class="pin-label">Dubai (5)</span>
+    </div>
+
+    <!-- UK -->
+    <div class="pin" style="top: 35%; left: 48%;" onclick="showProject('uk')">
+        <span class="pin-label">UK (2)</span>
+    </div>
+
+    <!-- PROJECT MODAL -->
+    <div class="preview-modal" id="modal">
+        <span class="close-btn" onclick="closeModal()">✕</span>
+        <div id="modal-content">
+            <!-- Content injected via JS -->
+        </div>
+    </div>
+</div>
+
+<script>
+    const projects = {
+        'india': {
+            title: "Kolkata Knight Riders",
+            location: "Kolkata, India",
+            img: "assetts/companies/kkr/kkr1.jpeg",
+            desc: "Indoor branding suite for IPL franchise."
+        },
+        'dubai': {
+            title: "DP World",
+            location: "Dubai, UAE",
+            img: "assetts/companies/dpworld/dp2.jpeg",
+            desc: "Massive outdoor signage installation."
+        },
+        'uk': {
+            title: "The Ambassador Hotel",
+            location: "Scotland, UK",
+            img: "assetts/companies/theambassadorhotelscotland/theambassadorhotelscotland1.jpeg",
+            desc: "Luxury hotel signage and wayfinding."
+        }
+    };
+
+    function showProject(region) {
+        const p = projects[region];
+        const modal = document.getElementById('modal');
+        const content = document.getElementById('modal-content');
+        
+        content.innerHTML = `
+            <img src="${p.img}" alt="${p.title}">
+            <h3 style="margin:0 0 5px 0; font-family:'Bodoni Moda'">${p.title}</h3>
+            <p style="margin:0; color:#888; font-size:0.9rem;">${p.location}</p>
+            <p style="margin-top:10px; font-size:0.9rem;">${p.desc}</p>
+            <button style="margin-top:1rem; width:100%; padding:10px; background:var(--brand-gold, #d4af37); border:none; color:#000; cursor:pointer;">View All in Region</button>
+        `;
+        
+        modal.classList.add('active');
+    }
+
+    function closeModal() {
+        document.getElementById('modal').classList.remove('active');
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>The Legacy | AL SAMA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css?v=7.6">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+        rel="stylesheet">
+
+    <!-- Globe Dependencies -->
+    <script src="https://unpkg.com/globe.gl"></script>
+</head>
+
+<body class="legacy-page">
+    <div class="page-overlay"></div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <button class="mobile-menu-toggle" aria-label="Open menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="brand-right mobile-menu">
+            <a href="index.html">Home</a>
+            <a href="the-legacy.html" class="active">The Legacy</a>
+            <a href="gallery.html">The Portfolio</a>
+            <a href="services.html">The Mastery</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <a href="index.html" class="brand-logo-fixed">
+        <img src="LOGO.png" class="logo" alt="AL SAMA">
+    </a>
+
+    <!-- Sticky Navigation for Hero Sections -->
+    <div class="sticky-dots" id="heroDots">
+        <div class="nav-dot active" onclick="scrollToSection(0)"></div>
+        <div class="nav-dot" onclick="scrollToSection(1)"></div>
+        <div class="nav-dot" onclick="scrollToSection(2)"></div>
+    </div>
+
+    <!-- === SECTION 1: HERO (Immersive Parallax) === -->
+
+    <!-- Slide 1 -->
+    <section class="parallax-section bg-1 hero-slide">
+        <div class="parallax-overlay"></div>
+        <div class="hero-content-box visible">
+            <h2 class="gold-text">The Spark</h2>
+            <p>It started with a single idea: that signage isn't just about directions—it's about destination. In the
+                heart of Mumbai, we forged our first masterpiece.</p>
+        </div>
+        <div class="scroll-indicator">Scroll to Explore</div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="parallax-section bg-2 hero-slide">
+        <div class="parallax-overlay"></div>
+        <div class="hero-content-box">
+            <h2>The Evolution</h2>
+            <p>As cities grew vertically, so did our ambitions. We embraced cutting-edge metallurgy and light
+                engineering to match the skyline's grandeur.</p>
+        </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="parallax-section bg-3 hero-slide">
+        <div class="parallax-overlay"></div>
+        <div class="hero-content-box">
+            <h2>The Future</h2>
+            <p>Today, AL-SAMA stands at the intersection of art and technology. Sustainable, smart, and stunning—this is
+                the new era of spatial identity.</p>
+        </div>
+    </section>
+
+
+    <!-- === SECTION 2: OUR JOURNEY (Gold Thread) === -->
+    <div class="thread-wrapper" id="our-journey">
+
+        <div class="journey-header">
+            <h2>Our Journey</h2>
+            <p>Tracing the path of excellence from humble beginnings to industry leadership.</p>
+        </div>
+
+        <div class="thread-container">
+
+            <svg class="svg-container" id="threadSvg">
+                <path id="goldLine" d="" />
+            </svg>
+
+            <!-- 2014 -->
+            <div class="story-section">
+                <div class="story-content-box">
+                    <span class="year">2014</span>
+                    <h2>The Beginning</h2>
+                    <p>It began with a vision. A solitary workshop in the heart of Mumbai, dedicated to the art of
+                        visual identity. We didn't just make signs; we crafted landmarks.</p>
+                </div>
+                <div class="node"></div>
+                <div class="img-box">
+                    <img src="assetts/the-legacy/our-journey/image1.jpeg" alt="1995">
+                </div>
+            </div>
+
+            <!-- 2018 -->
+            <div class="story-section">
+                <div class="story-content-box">
+                    <span class="year">2018</span>
+                    <h2>The Expansion</h2>
+                    <p>As the city rose, we rose with it. Our team grew, mastering new materials and engineering feats
+                        previously thought impossible.</p>
+                </div>
+                <div class="node"></div>
+                <div class="img-box">
+                    <img src="assetts/the-legacy/our-journey/image2.jpeg" alt="2005">
+                </div>
+            </div>
+
+            <!-- 2022 -->
+            <div class="story-section">
+                <div class="story-content-box">
+                    <span class="year">2022</span>
+                    <h2>The Innovation</h2>
+                    <p>Technology met tradition as we integrated smart lighting and kinetic elements, transforming
+                        static signage into dynamic, living displays.</p>
+                </div>
+                <div class="node"></div>
+                <div class="img-box">
+                    <img src="assetts/the-legacy/our-journey/image 3.jpeg" alt="2015">
+                </div>
+            </div>
+
+            <!-- 2026 -->
+            <div class="story-section">
+                <div class="story-content-box">
+                    <span class="year">2026</span>
+                    <h2>The Legacy</h2>
+                    <p>Today, AL-SAMA stands as the gold standard, a testament to nearly a decade of unwavering
+                        precision and luxurious design since its establishment</p>
+                </div>
+                <div class="node"></div>
+                <div class="img-box">
+                    <img src="assetts/the-legacy/our-journey/image4.jpeg" alt="2024">
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- === SECTION 3: OUR PRESENCE (Global Map) === -->
+    <section class="map-section" id="our-presence">
+        <div class="map-ui-overlay">
+            <h2 class="map-title">Our Presence</h2>
+            <p class="map-subtitle">A global footprint of excellence and innovation.</p>
+        </div>
+        <div id="globeViz"></div>
+
+        <!-- PREVIEW MODAL -->
+        <div class="project-preview-modal" id="previewModal">
+            <div class="preview-header">
+                <div>
+                    <h3 class="preview-title" id="modalTitle">Project Name</h3>
+                    <div class="preview-location" id="modalLocation">City, Country</div>
+                </div>
+                <button class="close-preview" onclick="closePreview()">×</button>
+            </div>
+            <p class="preview-desc" id="modalDesc"></p>
+            <div class="preview-media" id="modalMedia">
+                <!-- Media injected here -->
+            </div>
+            <button class="view-full-btn" onclick="window.location.href='gallery.html'">View Full Portfolio</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-nav">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="LOGO.png" class="logo" alt="AL-SAMA">
+                <p>Elevating brands through architectural signage. We blend innovation with craftsmanship to create
+                    landmarks.</p>
+                <a href="index.html#contact" class="footer-cta-btn">Start Your Project</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="the-legacy.html">The Legacy</a></li>
+                    <li><a href="gallery.html">The Portfolio</a></li>
+                    <li><a href="services.html">The Mastery</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+919867585354">+91 98675 85354</a></li>
+                    <li><a href="tel:+919920225888">+91 99202 25888</a></li>
+                    <li><a href="https://wa.me/919867585354" target="_blank">WhatsApp</a></li>
+                </ul>
+                <div class="footer-social">
+                    <a href="https://wa.me/919867585354" target="_blank" aria-label="WhatsApp">
+                        <img src="whatsapp.png" alt="WhatsApp">
+                    </a>
+                    <a href="https://www.facebook.com/Farhan.ansari144" target="_blank" aria-label="Facebook">
+                        <img src="facebook.png" alt="Facebook">
+                    </a>
+                    <a href="https://www.instagram.com/silentscreams304/" target="_blank" aria-label="Instagram">
+                        <img src="instagram.png" alt="Instagram">
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2014 AL-SAMA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="legacy.js"></script>
+</body>
+
+</html>

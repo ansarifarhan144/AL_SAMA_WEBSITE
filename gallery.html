@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <title>The Portfolio | AL SAMA</title>
+     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+     <meta name="description"
+          content="Browse AL SAMA's project portfolio - signage solutions for top brands across India.">
+
+     <link rel="stylesheet" href="style.css?v=8.3">
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+          rel="stylesheet">
+</head>
+
+<body class="gallery-body">
+
+     <a href="index.html" class="brand-logo-fixed">
+          <img src="LOGO.png" class="logo" alt="AL SAMA">
+     </a>
+
+     <header class="navbar">
+          <button class="mobile-menu-toggle" aria-label="Open menu">
+               <span></span>
+               <span></span>
+               <span></span>
+          </button>
+
+          <nav class="brand-right mobile-menu">
+               <a href="index.html">Home</a>
+               <a href="the-legacy.html">The Legacy</a>
+               <a href="gallery.html" class="active">The Portfolio</a>
+               <a href="services.html">The Mastery</a>
+               <a href="index.html#contact">Contact</a>
+          </nav>
+     </header>
+
+     <section class="section gallery-page">
+          <h1 class="section-title">The Portfolio</h1>
+          <p class="section-intro">Browse our work by category or client.</p>
+
+          <div class="portfolio-controls-container animate-on-scroll">
+               <div class="filter-container">
+                    <div class="gallery-filters">
+                         <button class="filter-btn active" data-filter="all">All</button>
+                         <button class="filter-btn" data-filter="indoor">Indoor</button>
+                         <button class="filter-btn" data-filter="outdoor">Outdoor</button>
+                         <button class="filter-btn" data-filter="curated">The Signature</button>
+                    </div>
+               </div>
+
+               <div class="dropdown-container">
+                    <div class="gallery-company-select" id="customDropdown">
+                         <div class="selected-company" id="selectedCompany">All Companies</div>
+                         <div class="dropdown-options" id="dropdownOptions"></div>
+                         <select id="companySelect" style="display: none;">
+                              <option value="all">All Companies</option>
+                         </select>
+                         <span class="select-arrow"></span>
+                    </div>
+
+                    <div class="search-container">
+                         <input type="text" id="gallerySearch" placeholder="Search Projects..." aria-label="Search Projects">
+                         <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <circle cx="11" cy="11" r="8"></circle>
+                              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                         </svg>
+                    </div>
+               </div>
+          </div>
+
+          <div class="gallery-grid" id="galleryGrid"></div>
+     </section>
+
+     <!-- FOOTER NAVIGATION -->
+     <footer class="footer-nav">
+          <div class="footer-content">
+               <div class="footer-brand">
+                    <img src="LOGO.png" class="logo" alt="AL SAMA">
+                    <p>Elevating brands through architectural signage. We blend innovation with craftsmanship to create
+                         landmarks.
+                    </p>
+                    <a href="#contact" class="footer-cta-btn">Start Your Project</a>
+               </div>
+
+               <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                         <li><a href="index.html">Home</a></li>
+                         <li><a href="the-legacy.html">The Legacy</a></li>
+                         <li><a href="gallery.html" class="active">The Portfolio</a></li>
+                         <li><a href="services.html">The Mastery</a></li>
+                         <li><a href="#contact">Contact</a></li>
+                    </ul>
+               </div>
+
+               <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                         <li><a href="tel:+919867585354">+91 98675 85354</a></li>
+                         <li><a href="tel:+91 9920225888">++91 9920225888</a></li>
+                         <li><a href="https://wa.me/919867585354" target="_blank">WhatsApp</a></li>
+                    </ul>
+                    <div class="footer-social">
+                         <a href="https://wa.me/919867585354" target="_blank" aria-label="WhatsApp">
+                              <img src="whatsapp.png" alt="WhatsApp">
+                         </a>
+                         <a href="https://www.facebook.com/Farhan.ansari144" target="_blank" aria-label="Facebook">
+                              <img src="facebook.png" alt="Facebook">
+                         </a>
+                         <a href="https://www.instagram.com/silentscreams304/" target="_blank" aria-label="Instagram">
+                              <img src="instagram.png" alt="Instagram">
+                         </a>
+                    </div>
+               </div>
+          </div>
+
+          <div class="footer-bottom">
+               <p>&copy; 2014 AL SAMA. All rights reserved.</p>
+          </div>
+     </footer>
+
+     <div class="project-overlay" id="projectOverlay">
+          <button class="project-overlay-close" id="projectOverlayClose" aria-label="Close Project View">
+               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+               </svg>
+          </button>
+          <div class="project-overlay-header">
+               <div class="project-header-inner">
+                    <h2 class="project-overlay-title" id="projectOverlayTitle">Project Name</h2>
+                    <div class="project-overlay-info">
+                         <span id="projectOverlayCategory">Category</span>
+                    </div>
+               </div>
+          </div>
+          <div class="project-overlay-grid" id="projectOverlayGrid"></div>
+     </div>
+
+          <div id="lightbox" class="gallery-lightbox">
+          <button class="lightbox-close" aria-label="Close Lightbox">
+               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+               </svg>
+          </button>
+          
+          <button class="lightbox-nav lightbox-prev" aria-label="Previous Image">
+               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+               </svg>
+          </button>
+          
+          <button class="lightbox-nav lightbox-next" aria-label="Next Image">
+               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+               </svg>
+          </button>
+
+          <div id="lightboxMediaContainer" class="lightbox-container"></div>
+     </div>
+
+     <script src="gallery.js?v=8.3"></script>
+</body>
+
+</html>
+
+
+
+
+

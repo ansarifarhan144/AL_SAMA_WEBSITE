@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Concept 4: Mega Menu | AL SAMA</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #fff;
+            color: #000;
+        }
+        .mega-nav {
+            background: #000;
+            color: #fff;
+            position: relative;
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            height: 80px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            height: 100%;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            height: 100%;
+            padding: 0 1rem;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .nav-item:hover {
+            border-bottom-color: var(--brand-gold, #d4af37);
+            color: var(--brand-gold, #d4af37);
+        }
+        
+        /* MEGA MENU DROPDOWN */
+        .mega-dropdown {
+            position: absolute;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background: #111;
+            padding: 3rem 0;
+            display: none;
+            border-top: 1px solid #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .nav-item:hover .mega-dropdown {
+            display: block;
+            animation: fadeIn 0.2s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .mega-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 300px;
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+        .mega-column h4 {
+            color: var(--brand-gold, #d4af37);
+            font-family: 'Bodoni Moda';
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        .mega-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        .mega-column li {
+            margin-bottom: 0.8rem;
+            color: #ccc;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .mega-column li:hover {
+            color: #fff;
+        }
+        
+        /* Featured Card in Menu */
+        .featured-preview {
+            background: #222;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .featured-preview img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .featured-info {
+            padding: 1rem;
+        }
+        .featured-info h5 {
+            margin: 0 0 5px 0;
+            color: #fff;
+        }
+        
+        /* Main Grid */
+        .main-container {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .gallery-card {
+            margin-bottom: 0; /* Reset */
+        }
+    </style>
+</head>
+<body>
+
+<header class="mega-nav">
+    <div class="nav-container">
+        <img src="LOGO.png" alt="AL SAMA" height="40">
+        <nav class="nav-links">
+            <div class="nav-item">
+                SECTORS
+                <div class="mega-dropdown">
+                    <div class="mega-content">
+                        <div class="mega-column">
+                            <h4>Hospitality</h4>
+                            <ul>
+                                <li>Luxury Hotels</li>
+                                <li>Resorts</li>
+                                <li>Restaurants</li>
+                                <li>Spas</li>
+                            </ul>
+                        </div>
+                        <div class="mega-column">
+                            <h4>Corporate</h4>
+                            <ul>
+                                <li>Headquarters</li>
+                                <li>Tech Parks</li>
+                                <li>Co-working Spaces</li>
+                                <li>Banks</li>
+                            </ul>
+                        </div>
+                        <div class="mega-column">
+                            <h4>Retail</h4>
+                            <ul>
+                                <li>Malls</li>
+                                <li>Flagship Stores</li>
+                                <li>Showrooms</li>
+                                <li>Boutiques</li>
+                            </ul>
+                        </div>
+                        <div class="mega-column">
+                            <!-- Featured in Menu -->
+                            <div class="featured-preview">
+                                <img src="assetts/companies/dpworld/dp2.jpeg" alt="Featured">
+                                <div class="featured-info">
+                                    <h5>Featured: DP World</h5>
+                                    <span style="font-size:0.8rem; color:#888;">Corporate Signage</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-item">LOCATIONS</div>
+            <div class="nav-item">SERVICES</div>
+            <div class="nav-item">ABOUT</div>
+        </nav>
+    </div>
+</header>
+
+<div class="main-container">
+    <h2 style="font-family: 'Bodoni Moda'; margin-bottom: 2rem;">Latest Projects</h2>
+    
+    <div class="gallery-grid">
+         <div class="gallery-card" data-category="indoor" data-company="dpworld">
+            <video src="assetts/hero-video/hero1.mp4" loop muted playsinline poster="assetts/companies/dpworld/dp1.jpeg" style="width:100%; height:100%; object-fit:cover;"></video>
+            <div class="card-overlay"><div class="card-info"><h3 class="card-title">DP World</h3></div></div>
+        </div>
+        <div class="gallery-card" data-category="outdoor" data-company="dpworld">
+            <img src="assetts/companies/dpworld/dp2.jpeg" style="width:100%; height:100%; object-fit:cover;">
+            <div class="card-overlay"><div class="card-info"><h3 class="card-title">DP World</h3></div></div>
+        </div>
+        <div class="gallery-card">
+            <img src="assetts/companies/kkr/kkr2.jpeg" style="width:100%; height:100%; object-fit:cover;">
+            <div class="card-overlay"><div class="card-info"><h3 class="card-title">KKR</h3></div></div>
+        </div>
+        <div class="gallery-card">
+            <img src="assetts/companies/gkd/gkd2.jpeg" style="width:100%; height:100%; object-fit:cover;">
+            <div class="card-overlay"><div class="card-info"><h3 class="card-title">GKD</h3></div></div>
+        </div>
+        <div class="gallery-card">
+            <img src="assetts/companies/hiranandani/hiranandani1.jpeg" style="width:100%; height:100%; object-fit:cover;">
+            <div class="card-overlay"><div class="card-info"><h3 class="card-title">Hiranandani</h3></div></div>
+        </div>
+        <div class="gallery-card">
+            <img src="assetts/companies/kalpatru/kalpatru1.jpeg" style="width:100%; height:100%; object-fit:cover;">
+            <div class="card-overlay"><div class="card-info"><h3 class="card-title">Kalpatru</h3></div></div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

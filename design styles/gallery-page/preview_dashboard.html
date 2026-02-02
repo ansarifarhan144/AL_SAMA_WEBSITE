@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Concept 5: Data Dashboard | AL SAMA</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #f0f2f5;
+            color: #333;
+            font-family: 'Lato', sans-serif;
+        }
+        .dashboard-header {
+            background: #fff;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .stats-bar {
+            display: flex;
+            gap: 2rem;
+        }
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .stat-val {
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+        .stat-label {
+            font-size: 0.75rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+        
+        .toolbar {
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .view-toggles button {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+        }
+        .view-toggles button.active {
+            background: #333;
+            color: #fff;
+            border-color: #333;
+        }
+        
+        .content-area {
+            padding: 0 2rem 2rem;
+        }
+        
+        /* GRID VIEW */
+        .grid-view {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .dashboard-card {
+            background: #fff;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .dashboard-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .d-card-body {
+            padding: 1rem;
+        }
+        .d-card-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .d-card-meta {
+            font-size: 0.8rem;
+            color: #666;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        /* TABLE VIEW */
+        .list-view {
+            display: none;
+            background: #fff;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background: #f9f9f9;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #555;
+        }
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            background: #e6f4ea;
+            color: #1e7e34;
+        }
+        
+        /* Show/Hide Logic */
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<header class="dashboard-header">
+    <div class="brand">
+        <img src="LOGO.png" alt="AL SAMA" height="30">
+        <span style="margin-left:10px; font-weight:bold; vertical-align:middle;">PROJECT PORTAL</span>
+    </div>
+    <div class="stats-bar">
+        <div class="stat-item"><span class="stat-val">142</span><span class="stat-label">Total Projects</span></div>
+        <div class="stat-item"><span class="stat-val">12</span><span class="stat-label">Countries</span></div>
+        <div class="stat-item"><span class="stat-val">98%</span><span class="stat-label">On Time</span></div>
+    </div>
+</header>
+
+<div class="toolbar">
+    <div class="filters">
+        <select style="padding: 8px;"><option>All Regions</option></select>
+        <select style="padding: 8px;"><option>All Statuses</option></select>
+    </div>
+    <div class="view-toggles">
+        <button id="btnGrid" class="active" onclick="switchView('grid')">Grid</button>
+        <button id="btnList" onclick="switchView('list')">List</button>
+    </div>
+</div>
+
+<div class="content-area">
+    <!-- GRID VIEW -->
+    <div id="gridView" class="grid-view">
+        <div class="dashboard-card">
+            <img src="assetts/companies/dpworld/dp2.jpeg">
+            <div class="d-card-body">
+                <div class="d-card-title">DP World HQ</div>
+                <div class="d-card-meta"><span>Dubai</span><span>2024</span></div>
+            </div>
+        </div>
+        <div class="dashboard-card">
+            <img src="assetts/companies/kkr/kkr2.jpeg">
+            <div class="d-card-body">
+                <div class="d-card-title">KKR Stadium</div>
+                <div class="d-card-meta"><span>Kolkata</span><span>2023</span></div>
+            </div>
+        </div>
+        <div class="dashboard-card">
+            <img src="assetts/companies/gkd/gkd2.jpeg">
+            <div class="d-card-body">
+                <div class="d-card-title">Gauri Khan Designs</div>
+                <div class="d-card-meta"><span>Mumbai</span><span>2023</span></div>
+            </div>
+        </div>
+        <div class="dashboard-card">
+            <img src="assetts/companies/hiranandani/hiranandani1.jpeg">
+            <div class="d-card-body">
+                <div class="d-card-title">Hiranandani Estate</div>
+                <div class="d-card-meta"><span>Thane</span><span>2022</span></div>
+            </div>
+        </div>
+        <div class="dashboard-card">
+            <img src="assetts/companies/kalpatru/kalpatru1.jpeg">
+            <div class="d-card-body">
+                <div class="d-card-title">Kalpatru Towers</div>
+                <div class="d-card-meta"><span>Mumbai</span><span>2022</span></div>
+            </div>
+        </div>
+        <div class="dashboard-card">
+            <img src="assetts/companies/lodha/lodha1.jpeg">
+            <div class="d-card-body">
+                <div class="d-card-title">Lodha World One</div>
+                <div class="d-card-meta"><span>Mumbai</span><span>2021</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIST VIEW -->
+    <div id="listView" class="list-view">
+        <table>
+            <thead>
+                <tr>
+                    <th>Project Name</th>
+                    <th>Client</th>
+                    <th>Location</th>
+                    <th>Year</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>DP World HQ Signage</td>
+                    <td>DP World</td>
+                    <td>Dubai, UAE</td>
+                    <td>2024</td>
+                    <td>Outdoor</td>
+                    <td><span class="status-badge">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>KKR Stadium Branding</td>
+                    <td>Kolkata Knight Riders</td>
+                    <td>Kolkata, IN</td>
+                    <td>2023</td>
+                    <td>Indoor/Outdoor</td>
+                    <td><span class="status-badge">Completed</span></td>
+                </tr>
+                 <tr>
+                    <td>GKD Flagship Store</td>
+                    <td>Gauri Khan Designs</td>
+                    <td>Mumbai, IN</td>
+                    <td>2023</td>
+                    <td>Outdoor</td>
+                    <td><span class="status-badge">Maintenance</span></td>
+                </tr>
+                <tr>
+                    <td>Hiranandani Wayfinding</td>
+                    <td>Hiranandani Group</td>
+                    <td>Thane, IN</td>
+                    <td>2022</td>
+                    <td>Indoor</td>
+                    <td><span class="status-badge">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Kalpatru Facade</td>
+                    <td>Kalpatru</td>
+                    <td>Mumbai, IN</td>
+                    <td>2022</td>
+                    <td>Outdoor</td>
+                    <td><span class="status-badge">Completed</span></td>
+                </tr>
+                 <tr>
+                    <td>Lodha World One</td>
+                    <td>Lodha Group</td>
+                    <td>Mumbai, IN</td>
+                    <td>2021</td>
+                    <td>Outdoor</td>
+                    <td><span class="status-badge">Completed</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function switchView(view) {
+        const grid = document.getElementById('gridView');
+        const list = document.getElementById('listView');
+        const btnGrid = document.getElementById('btnGrid');
+        const btnList = document.getElementById('btnList');
+        
+        if (view === 'grid') {
+            grid.style.display = 'grid';
+            list.style.display = 'none';
+            btnGrid.classList.add('active');
+            btnList.classList.remove('active');
+        } else {
+            grid.style.display = 'none';
+            list.style.display = 'block';
+            btnGrid.classList.remove('active');
+            btnList.classList.add('active');
+        }
+    }
+</script>
+</body>
+</html>
